@@ -13,6 +13,25 @@ This is a small table of how it got there: 23 quarters, each with a link to the 
 - **The average price paid went from $24,214 to $75,340.** About 70% of today's coins were added after September 2024, when prices were higher.
 - **It doesn't only go up.** The total was 847,363 BTC in the June 22, 2026 filing and [840,447 BTC in the August 10 filing](https://www.sec.gov/Archives/edgar/data/1050446/000119312526341297/mstr-20260810.htm). By late September it was back above the June figure.
 
+## Year by Year
+
+| Year | BTC Held | Change | Average Price | Filing Date |
+|---|--:|--:|--:|---|
+| 2021 | 124,391 |  | $30,159 | December 30, 2021 |
+| 2022 | 130,000 | +5,609 | $30,639 | September 20, 2022 |
+| 2023 | 189,150 | +59,150 | $31,168 | December 27, 2023 |
+| 2024 | 446,400 | +257,250 | $62,428 | December 30, 2024 |
+| 2025 | 672,497 | +226,097 | $74,997 | December 29, 2025 |
+| 2026 | 855,000 | +182,503 | $75,340 | December 21, 2026 |
+
+Each year uses its last filing in the table. The 2022 row is from September, so the 2023 change covers a little over a year.
+
+## What the Average Price Means
+
+The average is the total spent, with fees, divided by all the coins held. If bitcoin trades above it, the whole pile is worth more than it cost. If it trades below, the pile is worth less.
+
+One big purchase moves the average less as the pile grows. That's why it jumped by more than $23,000 in the last quarter of 2024, and then changed by less than $1,000 across all of 2026.
+
 ## The Table
 
 | Quarter | BTC Held | Change | Average Price | Filing |
@@ -56,6 +75,18 @@ There's no row for the fourth quarter of 2022, because our records have no filin
 | `strategy-bitcoin-by-quarter.csv` | The table above, 23 rows |
 
 Columns: `quarter`, `filing_date`, `btc_held`, `change_btc`, `average_price_usd`, `total_cost_usd_billions`, `filing_url`.
+
+## Open It
+
+In Excel or Google Sheets, download the CSV and open it. In Python:
+
+```python
+import pandas as pd
+
+url = "https://raw.githubusercontent.com/kryptokap/strategy-bitcoin-by-quarter/main/strategy-bitcoin-by-quarter.csv"
+df = pd.read_csv(url)
+print(df[["quarter", "btc_held", "average_price_usd"]].tail())
+```
 
 ## How We Checked It
 
